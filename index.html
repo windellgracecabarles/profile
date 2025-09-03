@@ -1,0 +1,170 @@
+<!--
+  Single-file personal profile
+
+  How to modify:
+  - Replace "Your Name" (search for the text) with your real name.
+  - Replace avatar image at `assets/avatar.svg` (or swap the <img> to your photo path).
+  - Update CSS variables in the <style> :root block to change colors (--bg, --text, --accent, etc.).
+  - Edit project cards in the "Selected Work" section; replace images in `assets/`.
+  - Update contact email in the Contact section.
+  - This page intentionally contains no JavaScript. Keep edits to HTML/CSS for maximum compatibility.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Windell Grace S. Cabarles — Professional Profile</title>
+  <meta name="description" content="Professional profile of Windell Grace S. Cabarles — developer and designer.">
+  <style>
+    /* ===== Style guide (editable) =====
+       This block is intentionally short and clear so beginners can customize the
+       page without hunting through many rules. Edit the variables to change
+       colors and the few layout values to change spacing.
+
+       Quick steps for students:
+       1) Change the colors: edit values inside :root (see names and purpose).
+       2) Change spacing: edit .wrap padding or section padding values.
+       3) Add a dark theme: copy the :root block and override variables under
+          an html.dark selector.
+
+       Variable meanings:
+         --bg     : page background color
+         --text   : main, high-contrast text color
+         --muted  : secondary or hint text color
+         --accent : primary color used for buttons and links
+         --card   : background for cards/panels
+    */
+
+    /* --- Colors & basic tokens (edit these) --- */
+    :root{
+      --bg: #cac5c5;    /* page background */
+      --text: #0f1720;  /* main text */
+      --muted: #0d0e10; /* muted/secondary */
+      --accent: #3eacd0;/* buttons / links */
+      --card: #f8fafc;  /* cards / panels */
+    }
+
+    /* --- Base rules (usually no change needed) --- */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 5px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- Layout tokens (adjust these to change spacing) --- */
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px; }
+
+    /* Header */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; border-bottom: 1px solid #eef2f5;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.3px; }
+    nav a { margin-left: 16px; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+
+    /* Hero */
+    .hero { padding: 48px 0; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .lead { color: var(--muted); max-width: 58ch; margin: 6px 0 18px; }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; }
+
+    /* Misc */
+    .muted { color: var(--muted); }
+    section { padding: 28px 0; border-bottom: 1px solid #f1f5f9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--card); padding: 14px; border-radius: 8px; }
+    footer { padding: 18px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* --- Responsive tweaks --- */
+    @media (max-width: 680px) {
+      .wrap { padding: 16px; }
+      .hero { padding: 28px 0; }
+      nav a { margin-left: 8px; }
+    }
+
+    /* --- Example dark theme (uncomment to use) ---
+    html.dark {
+      --bg: #0b1220;
+      --text: #e6eef6;
+      --muted: #9aa6b2;
+      --accent: #60a5fa;
+      --card: #0f1724;
+    }
+    */
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px">
+        <!-- Avatar: replace the `src` with your photo (square image recommended) -->
+        <img src="data:image/jpeg;base64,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" alt="" width="64" height="64" style="border-radius:12px;flex:0 0 64px;object-fit:cover"/>
+        <div>
+          <!-- Brand: your display name -->
+          <div class="brand">Windell Grace S. Cabarles</div>
+          <div class="muted" style="font-size:0.9rem"> Junior Developer  • Dancer• </div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#About">About</a>
+        <a href="#Hobbies ">Hobbies</a>
+        <a href="#Contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Hi — I'm Ikang </h1> 
+        <p class="lead"> If you want to know more about me just contact me or just scroll down.</p>
+        <p><a class="btn" href="#contact">Get in touch</a></p>
+      </section>
+
+  <!-- About: update this section with a short bio, location, and interests -->
+  <section id="about">
+        <h2>About</h2>
+        <p>I am a student at HCCCI taking a course of Bachelor Of Information and Technology I am an older sister in our family and I love to learn many things and what I hate most is eating slimy vegetables. I am also a woman with a short temper.</p>
+        <ul class="muted" style="padding-left:1rem;margin-top:12px">
+          <li>Location: Lamsine,Sinolon,T'boli,South Cotabato</li>
+          <li>Availability: Open for All</li>
+          <li>Interests: Dancing ,Cooking</li>
+        </ul>
+      </section>
+
+  <!-- Selected Work: duplicate .card blocks to add projects. Replace images in assets/ -->
+  <section id="Hobbies">
+        <h2>Hobbies</h2>
+        <div class="grid">
+          <article class="card">
+            <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRWOncRRTg5eqDcqhY22-9FM0RmSEKFxUUYvhaZjl0jBuxXH6biv9yMfATp0mQteaBCawuaSw" alt="Project 1" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px"/>
+            <h3 style="margin: top 6px;">Favorite Movie</h3>
+            <p class="muted">"Corpse Bride" is a 2005 stop-motion animated film directed by Tim Burton and Mike Johnson. The story revolves around Victor Van Dort, a young man from a nouveau riche family, who is arranged to marry Victoria Everglot, from a formerly wealthy but impoverished family. During the wedding rehearsal, Victor accidentally marries the deceased Emily, who rises from the grave believing she is his wife. The film explores themes of love, loss, and the contrast between the land of the living and the land of the dead. .</p>
+          </article>
+          <article class="card">
+            <img src="https://i0.wp.com/bandstand.ph/wp-content/uploads/2024/06/Rob-Deniel.jpg?fit=1200%2C800&ssl=1" alt="Project 2" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px"/>
+            <h3 style="margin: top 6px;">Favorite Song Atrist</h3>
+            <p class="muted">Nandito Ako" means "I am here" in Tagalog. It's the title of a popular Filipino song written by Aaron Paul del Rosario and originally sung by Ogie Alcasid. Rob Deniel has recently released his own version of the song, which interprets the lyrics as a message about love and faithfulness, emphasizing staying and waiting, even without promises. The song's core message, according to Rob Deniel on TikTok, is about love not always being about being chosen, but about choosing to stay and remain faithful. </p>
+          </article>
+        </div>
+      </section>
+
+  <!-- Contact: set your email and links here -->
+  <section id="Contact">
+        <h2>Contact</h2>
+        <p class="muted">Interested in working together? Email me at <a href="windell:wgcabarles.com">wgcabarles@gmail.com</a> or contact on <a href="#">09510385062</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <!-- Footer: update year/name if desired -->
+      &copy; <!-- -->2025 Windell Grace S. Cabarles — Built with love.
+    </footer>
+  </div>
+</body>
+</html>
